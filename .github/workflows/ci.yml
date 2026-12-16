@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    if: github.repository_owner == 'KubeRocketCI'
+    uses: KubeRocketCI/tmpl-ci/.github/workflows/opa.yml@v1
+    with:
+      opa-version: "1.23.2"
