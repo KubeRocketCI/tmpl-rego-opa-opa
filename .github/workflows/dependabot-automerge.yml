@@ -1,0 +1,11 @@
+name: Dependabot auto-merge
+
+on: pull_request
+
+jobs:
+  automerge:
+    if: github.actor == 'dependabot[bot]' && github.repository_owner == 'KubeRocketCI'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: KubeRocketCI/tmpl-ci/.github/workflows/dependabot-automerge.yml@v1
